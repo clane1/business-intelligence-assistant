@@ -2,12 +2,7 @@
 
 - **Author:** Carson Lane
 - **Course:** CMPT 496
-- **Document status:** Working report draft
-
-> This draft follows the structure and subject matter of the supplied project
-> report PDF, updated to describe the current implementation. Before submission,
-> verify all citations and replace the testing notes with results from the final
-> evaluation.
+- **Document status:** Updated November 2, 2026
 
 ## Abstract
 
@@ -39,21 +34,23 @@ self-service analytics
 
 ## Table of Contents
 
-1. [Introduction](#1-introduction)
-   1. [Literature Review](#11-literature-review)
-   2. [Goals of the Project](#12-goals-of-the-project)
-2. [Methodology](#2-methodology)
-   1. [Overview](#21-overview)
-   2. [Application](#22-application)
-      1. [Software](#221-software)
-      2. [Software Design](#222-software-design)
-      3. [Analysis and Insight Generation](#analysis-and-insight-generation)
-3. [Results](#3-results)
-   1. [Testing](#31-testing)
-   2. [Conclusions](#32-conclusions)
-   3. [Future Work](#33-future-work)
-4. [References](#4-references)
-5. [Appendices](#5-appendices)
+| Section | Contents |
+| --- | --- |
+| 1 | [Introduction](#1-introduction) |
+| 1.1 | [Literature Review](#11-literature-review) |
+| 1.2 | [Goals of Project](#12-goals-of-project) |
+| 2 | [Methodology](#2-methodology) |
+| 2.1 | [Overview](#21-overview) |
+| 2.2 | [Application](#22-application) |
+| 2.2.1 | [Software](#221-software) |
+| 2.2.2 | [Software Design](#222-software-design) |
+| | [Analysis and Insight Generation](#analysis-and-insight-generation) |
+| 3 | [Results](#3-results) |
+| 3.1 | [Testing](#31-testing) |
+| 3.2 | [Conclusions](#32-conclusions) |
+| 3.3 | [Future Work](#33-future-work) |
+| 4 | [References](#4-references) |
+| 5 | [Appendices](#5-appendices) |
 
 ## 1. Introduction
 
@@ -102,18 +99,12 @@ preparation tasks [11]. Broader information-quality work emphasizes
 dimensions such as accuracy, completeness, and consistency [12].
 
 This project applies these concepts in deliberately narrow and transparent
-Sales, Inventory, and Expenses workflows: it checks defined data contracts, reports
-selected quality issues, cleans supported cases, and calculates descriptive
-summaries. It demonstrates a working prototype rather than resolving the
-broader organizational challenges of BI adoption.
+Sales, Inventory, and Expenses workflows: it checks defined data contracts,
+reports selected quality issues, cleans supported cases, and calculates
+descriptive summaries. It demonstrates a working prototype rather than
+resolving the broader organizational challenges of BI adoption.
 
-> **Citation work required:** References [4] and [5] in the supplied PDF do
-> not identify authors, publication venues, years, or other publication
-> details. Verify the intended sources and complete those citations, or remove
-> them and their in-text citations. Verify the bibliographic details of all
-> references before submission.
-
-### 1.2 Goals of the Project
+### 1.2 Goals of Project
 
 The goal is to implement a lightweight Business Intelligence Assistant that
 helps users analyze supported business datasets through guided self-service
@@ -362,11 +353,13 @@ Science*, vol. 121, pp. 194–205, 2017.
 Competitive Advantages of Data Mining and Business Intelligence in SMEs
 Performance: A Systematic Review,” *Businesses*, vol. 5, no. 2, 2025.
 
-[4] “Business Intelligence Adoption for Small and Medium Enterprises:
-Conceptual Framework.” **Incomplete citation; publication details required.**
+[4] I. A. A. Alsibhawi, J. B. Yahaya, and H. B. Mohamed, “Business
+Intelligence Adoption for Small and Medium Enterprises: Conceptual
+Framework,” *Applied Sciences*, vol. 13, no. 7, art. 4121, 2023.
 
-[5] “Systematic Review of Factors Influencing Adoption of Business
-Intelligence Systems.” **Incomplete citation; publication details required.**
+[5] K. Al-Daraba, S. A. Al-shami, N. Rashid, and M. I. Qureshi, “Systematic
+Review of Factors Influencing Adoption of Business Intelligence Systems,”
+*Discover Sustainability*, vol. 6, art. 936, 2025.
 
 [6] S. Arunatileka, A. Ginige, A. Hol, and R. Lawson, “SMEs Gaining
 Competitive Advantage Through eCollaboration,” in *Proceedings of ACIS 2005*,
@@ -395,11 +388,45 @@ Principles and Techniques*. Springer, 2016.
 
 ## 5. Appendices
 
-- **Appendix A – Code:** Identify the final repository and the relevant
-  frontend and backend modules.
-- **Appendix B – Diagrams:** Include the architecture/workflow diagram and
-  relevant interface figures, with captions and references in the report.
-- **Appendix C – Test Data:** Describe the Sales, Inventory, and Expenses
-  fixture scenarios and link to the repository's [Sales](../data/sales/),
-  [Inventory](../data/inventory/), and [Expenses](../data/expenses/) test
-  data. Avoid reproducing large CSV files in the report.
+### Appendix A – Code
+
+The implementation is organized into frontend pages and reusable backend
+modules in the project repository.
+
+- **Frontend:** `frontend/streamlit_app_v2.py` coordinates the staged Sales
+  workflow and dataset selection; `frontend/inventory_pages.py` and
+  `frontend/expenses_pages.py` implement the other dataset workflows; and
+  `frontend/charts.py` contains shared Altair chart helpers.
+- **Backend:** `backend/load_csv.py` and `backend/csv_loader.py` handle CSV
+  parsing and dataset-specific layouts; `backend/upload_diagnosis.py` and
+  `backend/column_mapping.py` assist with upload errors and custom headers;
+  `backend/validation.py`, `backend/cleaning.py`,
+  `backend/recommendations.py`, and `backend/cleaning_report.py` implement
+  Sales validation and cleaning; `backend/inventory.py` and
+  `backend/expenses.py` implement dataset-specific behavior; and
+  `backend/transformation.py` and `backend/insights.py` provide Sales
+  aggregations and insights.
+- **Tests:** `tests/` contains unit and headless workflow coverage for Sales,
+  Inventory, and Expenses, plus the separate `tests/test_pipeline.py` smoke
+  check.
+
+### Appendix B – Diagrams
+
+The architecture and workflow are documented in
+[docs/architecture.md](./architecture.md). The application follows the path
+from dataset selection and CSV upload through diagnosis, column matching,
+validation, user-selected cleaning, a cleaning report, dataset-specific
+dashboards, insights, and downloads. The diagrams and interface mockups in
+the earlier report are design artifacts and predate the current three-workflow
+application; they are not reproduced here as current interface evidence.
+
+### Appendix C – Test Data
+
+The repository includes clean, messy, and invalid CSV fixtures for all three
+supported datasets: [Sales](../data/sales/), [Inventory](../data/inventory/),
+and [Expenses](../data/expenses/). These fixtures cover schema and header
+variations, missing and unreadable values, duplicates, category spelling,
+negative values, date trends, and analytical edge cases. The full fixture
+inventory and manual evaluation steps are in
+[docs/testing.md](./testing.md). Large CSV files are kept in the repository
+rather than reproduced in this report.

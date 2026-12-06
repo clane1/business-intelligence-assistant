@@ -25,7 +25,7 @@ be run from the repository root because fixtures use relative paths.
 | `test_forecasting.py` | Daily totals and the 30-day horizon across clean, messy, returns, yearly, single-category, and zero-revenue Sales fixtures; forecast directions, chart window and date labels, projected total, daily values, and both Sales dashboards. |
 | `test_all_fixture_workflows.py` | Actual upload and guided workflow for all 41 bundled CSVs, expected invalid-file blocks, header and delimiter options, column mappings, downloads, and non-finite numeric edge cases. |
 | `test_dataset_mismatch.py` | Warnings for all mismatched standard dataset types, switching and re-uploading, headerless guidance, and custom mapping despite a warning. |
-| `test_app_flow.py` | Headless end-to-end workflow through the Streamlit app (check page, apply fixes, dashboard, report, reset, blocked files, every fixture reaching Insights). |
+| `test_app_flow.py` | Headless workflow from a seeded Sales check page through fixes, dashboard, report, reset, blocked files, and eligible fixtures reaching Insights. |
 | `test_inventory.py` | Inventory validation, recommendation cards, accept/reject cleaning, KPIs, charts data, insights, low-stock logic, report, loader, mapping, the 100-row fixtures, and each issue-specific fixture in `data/inventory/`. |
 | `test_inventory_app_flow.py` | Headless Inventory workflow: actual CSV upload, custom-header mapping, cards, accept/reject, negative-row removal, dashboard, insights, blocked files, and the dataset type switch resetting state. |
 | `test_expenses.py` | Expenses CSV loading, custom-header mapping, validation, cleaning choices, reports, KPIs, category/vendor/date analysis, insights, date-only preview formatting, and all fixture scenarios. |
@@ -116,7 +116,34 @@ cases.
 | `expenses_no_headers.csv` | Headerless four-column expenses file. |
 | `expenses_zero_total.csv` | Zero-amount rows for safe KPI and category-share handling. |
 
-## Recorded development verification
+## Test execution record: November 28, 2026
+
+The current checkout was tested on Windows with Python 3.13.3, pandas 3.0.6,
+Streamlit 1.67.0, Altair 6.3.0, NumPy 2.5.3, and scikit-learn 1.9.1. From
+the repository root:
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests -p "test_[a-oq-z]*.py" -v
+.\venv\Scripts\python.exe tests\test_pipeline.py
+```
+
+The regression suite ran **187 test methods in 46.512 seconds: OK**. The
+fixture workflow test exercised all 41 bundled CSVs: 35 expected to reach
+results and six expected to be blocked. Methods may include multiple
+subtests, so 187 is not the number of individual scenarios or assertions.
+The print-based smoke script completed and displayed 10 records, $217.94
+total sales, and a $21.79 average; it does not assert these results.
+
+The first attempt used Streamlit 1.64.0, below the `>=1.66.0` requirement,
+and produced 19 failures and 12 errors: Sales forecast rendering called
+`altair_chart` with an unsupported `alt` argument. After installing the
+existing requirements, the complete suite was rerun successfully. The
+passing run still logged Streamlit `use_container_width` deprecation notices,
+bare-mode context messages, and an Arrow mixed-type preview conversion warning
+with an automatic type fix. No browser, usability, forecast-accuracy,
+accessibility, performance, or security study was conducted in this run.
+
+## Recorded development verification: November 19, 2026
 
 On November 19, 2026, the full automated regression suite passed all 187 tests
 using Python 3.14.7, pandas 3.0.6, Streamlit 1.66.0, Altair 6.3.0, and
@@ -130,9 +157,118 @@ infinite values and the optional inventory reorder level. The separate Sales
 pipeline smoke check also completed successfully. These checks are automated development verification; they are
 not a browser-based usability study or evidence of business impact.
 
+## Test execution record: November 22, 2026
+
+The following results describe this particular run, not a guarantee about later
+versions. This run used the earlier code at commit `c45b9a9`, before the
+forecasting and additional fixture tests were incorporated. Tests were run on
+Windows from the repository root using the
+project virtual environment: Python 3.13.3, pandas 3.0.6, Streamlit 1.64.0,
+Altair 6.3.0, and NumPy 2.5.3. The working tree contained existing changes to
+the README and report draft; neither was used as a test input.
+
+| Check | Command or procedure | Observed result |
+| --- | --- | --- |
+| Automated regression | `.\venv\Scripts\python.exe -m unittest discover -s tests -p "test_[a-oq-z]*.py" -v` | **Pass:** 170 test methods, 18.452 seconds, `OK`; no failures or skipped tests reported. Some methods execute multiple fixture subtests. |
+| Sales pipeline smoke | `.\venv\Scripts\python.exe tests\test_pipeline.py` | **Completed:** 10 sales records, total $217.94, average $21.79; category totals Electronics $125.00, Clothing $63.98, Food $28.96. This script prints results rather than asserting them. |
+| Application server | `.\venv\Scripts\python.exe -m streamlit run frontend\streamlit_app_v2.py --server.headless true --server.port 18651 --browser.gatherUsageStats false` | **Pass:** `http://localhost:18651/_stcore/health` returned HTTP 200 and `ok`. The server was stopped after testing. |
+| Browser workflow | Upload a clean CSV for each dataset type, proceed through checks and dashboard to Insights. | **Pass for the three specific cases below**, with chart warnings noted under limitations. This was an interactive browser smoke check, not an exhaustive manual evaluation. |
+
+### Automated suite breakdown
+
+Counts are test methods, not individual assertions or fixture subtests. The
+test files contain the full inputs, assertions, and fixture loops for
+reproduction; the table below groups all 170 methods by source.
+
+| Test file | Methods passed | Coverage |
+| --- | ---: | --- |
+| [`test_app_flow.py`](../tests/test_app_flow.py) | 9 | Sales check page, decisions, reports, dashboard, insights, blocking, reset, and fixture workflows. |
+| [`test_cleaning_report.py`](../tests/test_cleaning_report.py) | 5 | Accepted and rejected fixes, date removal, clean input, and mapping in reports. |
+| [`test_column_mapping.py`](../tests/test_column_mapping.py) | 7 | Header suggestions, precedence, matching and invalid mappings. |
+| [`test_expenses.py`](../tests/test_expenses.py) | 17 | Expense loading, mapping, validation, cleaning, analysis, insights, and fixtures. |
+| [`test_expenses_app_flow.py`](../tests/test_expenses_app_flow.py) | 6 | Expense uploads, mapping, dashboard, insights, blocking, and state reset. |
+| [`test_inventory.py`](../tests/test_inventory.py) | 51 | Inventory validation, cleaning choices, reports, loading, mapping, metrics, insights, and fixtures. |
+| [`test_inventory_app_flow.py`](../tests/test_inventory_app_flow.py) | 14 | Inventory upload and check-page flows, choices, dashboard, insights, blocking, and state reset. |
+| [`test_recommendations.py`](../tests/test_recommendations.py) | 13 | Sales recommendations, previews, category suggestions, and cleaning choices. |
+| [`test_sales_trend.py`](../tests/test_sales_trend.py) | 14 | Sales loading, fixtures, validation masks, trend intervals and labels, and insights. |
+| [`test_transformation.py`](../tests/test_transformation.py) | 9 | Sales metrics, category and date aggregations, shares, and insights. |
+| [`test_upload_diagnosis.py`](../tests/test_upload_diagnosis.py) | 10 | CSV loading errors and diagnoses of upload settings and empty data. |
+| [`test_validation_cleaning.py`](../tests/test_validation_cleaning.py) | 15 | Sales column, missing-value, amount and date validation and cleaning. |
+
+### Report-ready test cases
+
+The expected outcomes below come from the linked automated assertions. Each
+listed test passed in this run. A row can summarize more than one test; the
+suite breakdown and source files above provide the complete case inventory.
+
+| ID | Input and action | Expected result | Observed |
+| --- | --- | --- | --- |
+| TC-01 | Load headered and headerless sales files, including comma, semicolon, and tab examples. | Required sales columns and records are read; valid headerless examples support analysis. | Pass ([sales tests](../tests/test_sales_trend.py)). |
+| TC-02 | Load a headerless sales file with three instead of four columns. | Reject it and explain that the missing named field cannot be identified without headers. | Pass ([sales tests](../tests/test_sales_trend.py)). |
+| TC-03 | Use empty, non-text, malformed, header-only, wrong-delimiter, and mismatched-header inputs. | Loader errors or upload diagnoses identify the problem instead of treating input as normal data. | Pass ([upload diagnosis tests](../tests/test_upload_diagnosis.py), [sales tests](../tests/test_sales_trend.py)). |
+| TC-04 | Map custom headers and try missing or repeated assignments. | Appropriate aliases are suggested; a valid mapping renames and orders columns, while missing/reused assignments are rejected. | Pass ([mapping tests](../tests/test_column_mapping.py)). |
+| TC-05 | Validate missing columns, empty cells, currency-formatted amounts, non-numeric values, and dates. | Missing fields are identified; empty amounts are distinguished from unreadable values; supported dates parse and impossible dates are invalid. | Pass ([validation tests](../tests/test_validation_cleaning.py)). |
+| TC-06 | Review a five-row sales dataset with one duplicate, one missing amount, and one invalid date. | Recommendations show each issue and its affected row; accepting defaults removes one duplicate, fills the amount, and retains the invalid date for exclusion from trends. | Pass ([recommendation tests](../tests/test_recommendations.py)). |
+| TC-07 | Reject duplicate removal and missing-amount fill; separately choose to remove invalid-date rows. | Rejected fixes leave values/rows in place; selecting date removal removes the affected row. | Pass ([recommendation tests](../tests/test_recommendations.py)). |
+| TC-08 | Review misspelled sales categories and a legitimate rare category, then accept or reject a correction. | `Electonics`, `Clothng`, and `Fodd` are suggested for correction; `Toys` is not flagged; only accepted corrections are applied. | Pass ([recommendation tests](../tests/test_recommendations.py)). |
+| TC-09 | Generate a sales cleaning report after accepting or rejecting fixes. | Report describes row counts, decisions, conversion counts, and any applied mapping; kept values are not described as removed. | Pass ([report tests](../tests/test_cleaning_report.py)). |
+| TC-10 | Aggregate sales of $10, $30, and $60 across Food and Books. | Total $100, average $33.33, 3 records; Food $70 and Books $30; shares total 100%. | Pass ([transformation tests](../tests/test_transformation.py)). |
+| TC-11 | Analyze sales across different date spans, including zero revenue and a single category. | Trend interval and labels follow the tested boundaries and chronological order; edge-case insights and zero shares do not fail. | Pass ([sales tests](../tests/test_sales_trend.py), [transformation tests](../tests/test_transformation.py)). |
+| TC-12 | Run the Sales check page on `sales_messy_1000.csv` and accept defaults. | No cleaned data exists before applying fixes; dashboard and report appear, with 1,000 starting rows and 8 duplicates removed. | Pass ([Sales AppTest](../tests/test_app_flow.py)). |
+| TC-13 | Put a missing required field or non-numeric amount into the Sales check page. | The problem is displayed, cleaning is disabled, and a route back to upload is offered. | Pass ([Sales AppTest](../tests/test_app_flow.py)). |
+| TC-14 | Load `inventory_messy_20.csv` and accept default cleaning choices. | Remove 2 duplicates and 1 blank-category row, fill 1 missing quantity and 1 missing cost, keep negative numbers; 20 rows become 17. | Pass ([inventory tests](../tests/test_inventory.py)). |
+| TC-15 | Reject inventory duplicate/missing-value fixes or explicitly choose negative-row removal. | Rejected fixes keep values; choosing removal removes the 2 rows with negative quantity or cost. | Pass ([inventory tests](../tests/test_inventory.py)). |
+| TC-16 | Analyze stock at, below, and above its reorder level, and input without the optional reorder column. | Low stock includes the threshold; the check is not performed when the optional column is absent. | Pass ([inventory tests](../tests/test_inventory.py), [Inventory AppTest](../tests/test_inventory_app_flow.py)). |
+| TC-17 | Upload an Inventory CSV and map `SKU` and `Qty on Hand`; separately check non-numeric and missing required fields. | Upload and mapping proceed; invalid numeric values and missing fields block cleaning. | Pass ([Inventory AppTest](../tests/test_inventory_app_flow.py)). |
+| TC-18 | Load headered/headerless expense files and map custom expense headers. | Required expense schema is assigned; `Transaction Date`, `Expense`, `Department`, and `Supplier` map to date, amount, category, and vendor. | Pass ([expense tests](../tests/test_expenses.py)). |
+| TC-19 | Review `expenses_messy_100.csv`. | Detect 2 duplicates, 1 missing amount, 1 invalid date, and 2 currency-formatted values; clean a copy and retain the expense schema. | Pass ([expense tests](../tests/test_expenses.py)). |
+| TC-20 | Keep or fill a missing expense amount; retain or remove an invalid-date row. | Choices are respected; when the invalid date is retained its amount still contributes to the total. | Pass ([expense tests](../tests/test_expenses.py)). |
+| TC-21 | Analyze a four-record expense sample. | Total $200, average $50, Office Supplies 75% of spending, Acme $150, with a monthly peak in March. | Pass ([expense tests](../tests/test_expenses.py)). |
+| TC-22 | Upload `expenses_clean_100.csv` through AppTest. | Dashboard shows $26,762.50 total, $267.62 average, 100 records, and Utilities as the largest category; Insights opens. | Pass ([Expenses AppTest](../tests/test_expenses_app_flow.py)). |
+| TC-23 | Analyze zero-value inventory and zero-total expenses. | Analysis does not crash or manufacture meaningful share comparisons. | Pass ([inventory tests](../tests/test_inventory.py), [expense tests](../tests/test_expenses.py)). |
+| TC-24 | Switch dataset type or start a new analysis after upload. | Relevant session state is cleared and the workflow returns to upload. | Pass ([Sales](../tests/test_app_flow.py), [Inventory](../tests/test_inventory_app_flow.py), and [Expenses](../tests/test_expenses_app_flow.py) AppTests). |
+
+### Browser smoke cases
+
+The browser check used the same local server and clean fixtures, starting a
+new analysis and selecting the corresponding dataset type between cases.
+Uploads were made through the browser file input. Dashboard values and
+Insights text were observed in the rendered page.
+
+| ID | Input and steps | Expected result | Observed |
+| --- | --- | --- | --- |
+| BR-01 | Upload `sales_sample_10.csv`; continue through checks and dashboard to Insights. | Clean file proceeds; sales dashboard and insights agree with sample totals. | Pass: checks showed 10 rows and 4 columns; dashboard showed $217.94 total and $21.79 average; Insights showed Electronics $125.00 and 10 records. |
+| BR-02 | Upload `inventory_clean_20.csv`; continue through checks and dashboard to Insights. | Inventory dashboard and insights load. | Pass: dashboard showed $37,230.79 inventory value; Insights reported one item at or below reorder level. |
+| BR-03 | Upload `expenses_clean_100.csv`; continue through checks and dashboard to Insights. | Expenses dashboard and insights load with the expected metrics. | Pass: dashboard showed $26,762.50 total, $267.62 average, 100 records, and Utilities as the largest category; Insights opened. |
+
+### Warnings and limits
+
+- The headless suite emitted Streamlit bare-mode `missing ScriptRunContext`
+  warnings and notices to replace `use_container_width` with `width`. The
+  Sales non-numeric-amount AppTest also logged an Arrow serialization
+  `ArrowTypeError` for a mixed-type preview; Streamlit reported applying
+  automatic type fixes and the blocking-validation test passed. The log is
+  not evidence that every mixed-type preview renders correctly.
+- Browser dashboards emitted the console warning `Scale bindings are
+  currently only supported for scales with unbinned, continuous domains.`
+  The three workflows reached Insights, but chart interaction behavior was
+  not investigated or verified. The Sales quality summary also displayed
+  the wording `0 amount with dollar signs or commass`; this was observed,
+  not corrected in this testing pass.
+- The Sales AppTests seed loaded data at the check page; the Inventory suite
+  combines seeded check-page tests with upload tests, and Expenses AppTests
+  exercise actual uploads. Fixture loops have exclusions and expected
+  blocking cases: a passing suite does not mean every fixture was uploaded
+  through the browser or checked in every UI state.
+- The browser smoke covered only the three clean cases above. Downloads,
+  chart interactions, all edge cases, accessibility, different browsers,
+  performance, security, and user acceptance were not comprehensively
+  tested. No code coverage percentage or user-study results were measured.
+  The procedures below remain **suggested**, not completed test results.
+
 Rerun the regression suite and smoke check after changes to loading, cleaning,
-transformations, charting, or insight generation. Update this record with the
-test date and results when verification is repeated.
+transformations, charting, or insight generation. Add a dated record when
+verification is repeated.
 
 ## Suggested manual evaluation procedure
 

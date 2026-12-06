@@ -169,8 +169,8 @@ separate sample-data smoke check is also available:
 
 - [Architecture and workflow](docs/architecture.md)
 - [Testing Sales, Inventory, and Expenses](docs/testing.md)
-- [Capstone report draft](docs/capstone_report_draft.md)
-- [Formatted report PDF](docs/Business_Intelligence_Assistant_Report.pdf)
+- [CMPT 496 project report](<docs/496 Project Report - Final.docx>)
+- [Report draft](docs/capstone_report_draft.md)
 
 Sample and test CSV files are in [data/sales](data/sales/),
 [data/inventory](data/inventory/), and [data/expenses](data/expenses/).
