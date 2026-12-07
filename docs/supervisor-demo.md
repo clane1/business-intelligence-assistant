@@ -1,28 +1,72 @@
 # Business Intelligence Assistant: 10-minute supervisor demo
 
-## Preparation and startup
+## Open the app in a browser
 
-1. Install Python 3.11 or newer. From the project root, double-click
-   `run_app.bat` or run:
+Do this on the computer that will run the demo, preferably before the meeting.
+The app runs locally; it does not need to be deployed to a website.
+
+1. Install Python 3.11 or newer if it is not already installed.
+2. Open the project in VS Code. Select **Terminal → New Terminal** to open a
+   PowerShell terminal. These instructions also work in a separate PowerShell
+   window.
+3. If the prompt shows `>>>`, you are inside the Python interpreter, not
+   PowerShell. Type `exit()` and press Enter to return to the terminal. The
+   commands below should be entered at a PowerShell prompt, not at `>>>`.
+4. Change to the project folder. On the current demo computer, enter:
+
+   ```powershell
+   Set-Location 'F:\Macewan\September2026\CMPT496\business-intelligence-assistant'
+   ```
+
+   If the project is stored somewhere else, replace the path with that folder.
+   The folder should contain `run_app.bat`.
+5. Start the application:
 
    ```powershell
    .\run_app.bat
    ```
 
-   The launcher creates `.venv` and installs the requirements if packages
-   are missing. Run it before the meeting in case setup takes time.
-   Alternatively, follow the manual setup in the
-   [README](../README.md#quick-start-windows).
-2. Open the local Streamlit URL printed in the terminal, usually
-   `http://localhost:8501`. Leave the terminal running. To stop the app later,
-   press `Ctrl+C` in that terminal.
-3. Keep the [Demo Files](../Demo%20Files/) folder open in File Explorer. It
+   The launcher creates `.venv` and installs the requirements if packages are
+   missing. The first run may take several minutes and need internet access
+   for installation. Wait until Streamlit prints a **Local URL**; do not close
+   the terminal.
+6. Streamlit may open the app automatically. If it does not, open Chrome,
+   Edge, or another browser. Click the address bar, type the **Local URL**
+   shown in the terminal, and press Enter. It is usually
+   `http://localhost:8501`, but use the printed address if it is different.
+   The upload page should appear.
+7. Leave the terminal running throughout the demo. When finished, return to
+   that terminal and press `Ctrl+C` to stop the app.
+
+### Start it directly with Python instead
+
+Use this alternative in the same project-root PowerShell terminal if you
+prefer a Python command. If `.venv` has not been set up yet, run these once:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Then start Streamlit:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run frontend\streamlit_app_v2.py
+```
+
+Open the printed **Local URL** in the browser as described above. If you see
+an error instead of a Local URL, keep the terminal open and use the error
+message to diagnose the problem before the meeting.
+
+## Prepare the demo files
+
+1. Keep the [Demo Files](../Demo%20Files/) folder open in File Explorer. It
    contains only the four CSVs used below. These are copies of the repository's
    sample data.
-4. Practice at least once with a timer and enlarge the browser as needed. For
+2. Practice at least once with a timer and enlarge the browser as needed. For
    all four files, keep the first-row-contains-headers option checked and the
    delimiter set to **Comma**.
-5. To start over, use **Start New Analysis**. When switching dataset type,
+3. To start over, use **Start New Analysis**. When switching dataset type,
    select the new type **before** choosing its file: switching clears the
    current upload.
 
