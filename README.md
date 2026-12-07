@@ -168,6 +168,7 @@ separate sample-data smoke check is also available:
 ## Project documentation
 
 - [Architecture and workflow](docs/architecture.md)
+- [10-minute supervisor demo and startup instructions](docs/supervisor-demo.md)
 - [Testing Sales, Inventory, and Expenses](docs/testing.md)
 - [CMPT 496 project report](<docs/496 Project Report - Final.docx>)
 - [Report draft](docs/capstone_report_draft.md)
