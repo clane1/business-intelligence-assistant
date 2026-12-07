@@ -116,6 +116,38 @@ cases.
 | `expenses_no_headers.csv` | Headerless four-column expenses file. |
 | `expenses_zero_total.csv` | Zero-amount rows for safe KPI and category-share handling. |
 
+## Test execution record: December 7, 2026
+
+The full regression suite and the separate pipeline smoke script were rerun
+on Windows with Python 3.13.3, pandas 3.0.6, Streamlit 1.67.0, Altair 6.3.0,
+NumPy 2.5.3, and scikit-learn 1.9.1:
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests -p "test_[a-oq-z]*.py" -v
+.\venv\Scripts\python.exe tests\test_pipeline.py
+```
+
+The regression suite ran **187 test methods in 46.419 seconds: OK**. The
+fixture workflow covered the 41 bundled CSVs (17 Sales, 15 Inventory, and
+9 Expenses): 35 expected to proceed and 6 expected to be blocked. Methods
+can contain multiple subtests, so this is not a count of individual
+assertions.
+
+The existing messy-Sales AppTest was strengthened to assert the report's
+990 final rows, 8 duplicates removed, 2 missing amounts filled, and 5
+unreadable dates retained; dashboard totals of $28,306.96, $28.59 average,
+990 records, and Food as the top category; and the top, bottom, and forecast
+direction insights. These assertions are part of an existing test method, not
+additional test methods. The separate smoke script completed and printed
+$217.94 total sales, $21.79 average, and 10 records; it does not assert them.
+
+The passing run logged bare-mode context and `use_container_width` deprecation
+warnings, as well as an Arrow mixed-type preview conversion warning for which
+Streamlit applied an automatic type fix. No new browser, usability,
+forecast-accuracy, accessibility, performance, or security study was
+performed in this rerun. Automated checks and fixture examples do not prove
+that all possible inputs or user workflows work.
+
 ## Test execution record: November 28, 2026
 
 The current checkout was tested on Windows with Python 3.13.3, pandas 3.0.6,

@@ -54,8 +54,23 @@ class AppFlowTests(unittest.TestCase):
         self.assertEqual(at.session_state["current_step"], 3)
         report = at.session_state["cleaning_report"]
         self.assertIn("Rows before: 1000", report)
+        self.assertIn("Rows after: 990", report)
         self.assertIn("Duplicate rows: 8 found, 8 removed", report)
+        self.assertIn("Missing amounts: 2 found, replaced with 0", report)
+        self.assertIn("Invalid dates: 5 found, kept but excluded", report)
         self.assertIn("sales_messy_1000.csv", report)
+        metrics = {metric.label: metric.value for metric in at.metric}
+        self.assertEqual(metrics["Total sales"], "$28306.96")
+        self.assertEqual(metrics["Average sale"], "$28.59")
+        self.assertEqual(metrics["Sales records"], "990")
+        self.assertEqual(metrics["Top sales category"], "Food")
+        button(at, "Continue to Insights").click()
+        at.run()
+        self.assertFalse(at.exception)
+        insights = [element.value for element in at.success]
+        self.assertIn("Sales were highest for Food ($8047.16).", insights)
+        self.assertIn("Sales were lowest for Clothing ($6733.94).", insights)
+        self.assertIn("Forecast indicates declining daily sales over the next 30 days.", insights)
 
     def test_rejecting_duplicate_removal_is_respected(self) -> None:
         at = open_check_page("sales_messy_1000.csv")
