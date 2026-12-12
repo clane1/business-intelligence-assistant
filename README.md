@@ -1,8 +1,33 @@
-# Business Intelligence Assistant
+# Clarity: Business Intelligence Assistant
 
 A guided Streamlit app for checking Sales, Inventory, or Expenses spreadsheets,
 fixing common data issues, and exploring business metrics, charts, and
 plain-language highlights.
+
+Clarity is a CMPT 496 capstone prototype intended to make basic business
+analysis approachable for people working with CSV files. Its workflow combines
+data-quality checks with user-controlled cleaning, dashboards, and
+deterministic insights.
+
+## Highlights
+
+- Upload Sales, Inventory, or Expenses data and match alternative column names.
+- Review data-quality issues and choose which supported fixes to apply.
+- Explore dataset-specific KPIs, charts, and plain-language observations.
+- Download cleaned data, a cleaning report, and insights.
+- Explore a 30-day linear-regression baseline for Sales; it is an extrapolation,
+  not a validated forecast or guarantee.
+
+### Example screens
+
+The screenshots show the included example datasets, not results from an
+independent usability or business-impact study.
+
+![A review card showing eight duplicate rows and an optional removal action](docs/images/validation-recommendations.png)
+*Reviewing a cleaning recommendation before applying it.*
+
+![Sales forecast with recorded daily totals and projected daily values](docs/images/sales-forecast.png)
+*Exploring a Sales forecast based on the uploaded example data.*
 
 > **Current scope:** Three dataset types are supported, chosen from the
 > **Dataset type** dropdown on the upload page. **Sales** needs `date`,
@@ -13,6 +38,10 @@ plain-language highlights.
 > Headerless CSVs must contain their required columns in the documented
 > order. Switching dataset type clears the current upload. This prototype
 > processes data in memory and does not persist uploads to a database.
+
+**Privacy:** This prototype has no user accounts or access controls. If it is
+deployed online, uploaded data is sent to and processed by the hosting server.
+Use example data rather than sensitive or confidential information.
 
 ## Quick start (Windows)
 
@@ -165,12 +194,36 @@ separate sample-data smoke check is also available:
 .\.venv\Scripts\python.exe tests\test_pipeline.py
 ```
 
+The latest recorded full run passed 188 test methods on December 11, 2026;
+see the [testing record](docs/testing.md) for the environment, browser checks,
+warnings, and limitations. The smoke script prints its output rather than
+asserting it. Formal usability, forecast-accuracy, security, and accessibility
+studies have not been completed.
+
+## Optional: prepare a public demo
+
+The app is not deployed by these instructions. To deploy it later on
+[Streamlit Community Cloud](https://share.streamlit.io/), sign in, connect
+your GitHub account, and create an app using:
+
+- Repository: `clane1/business-intelligence-assistant`
+- Branch: `main`
+- Main file path: `frontend/streamlit_app_v2.py`
+- Python: 3.13 (the version used in the documented local test environment)
+
+No secrets are required for the current prototype. Deploy only after the
+desired code has been pushed and the repository contents have been reviewed.
+The service may use newer dependency versions than the local run because
+`requirements.txt` specifies minimum versions. Verify the deployed workflow
+with the included example CSVs before sharing its URL. See Streamlit's
+[deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+
 ## Project documentation
 
 - [Architecture and workflow](docs/architecture.md)
 - [10-minute supervisor demo and startup instructions](docs/supervisor-demo.md)
 - [Testing Sales, Inventory, and Expenses](docs/testing.md)
-- [CMPT 496 project report](<docs/496 Project Report - Final.docx>)
+- [Earlier CMPT 496 project report](<docs/496 Project Report - Final.docx>)
 - [Report draft](docs/capstone_report_draft.md)
 
 Sample and test CSV files are in [data/sales](data/sales/),

@@ -110,6 +110,7 @@ from frontend.inventory_pages import (
     upload_widget_key,
 )
 from frontend.expenses_pages import render_expenses_workflow
+from frontend.workflow_navigation import keep_workflow_at_top
 
 REVIEW_WIDGET_KEYS = (
     "fix_duplicates",
@@ -401,6 +402,8 @@ with st.sidebar:
             ):
                 del st.session_state[key]
         st.rerun()
+
+keep_workflow_at_top(st.session_state.current_step)
 
 # ==========================================
 # OTHER DATASET TYPES

@@ -5,3 +5,10 @@ __pycache__/
 node_modules/
 data/*.csv
 venv/
+~$*
+
+# New feedback PDFs, working report revisions, and personal sharing drafts
+# Previously tracked PDFs remain tracked.
+docs/*.pdf
+docs/*Feedback Revision.docx
+docs/*-LOCAL.txt

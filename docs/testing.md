@@ -116,6 +116,23 @@ cases.
 | `expenses_no_headers.csv` | Headerless four-column expenses file. |
 | `expenses_zero_total.csv` | Zero-amount rows for safe KPI and category-share handling. |
 
+## Test execution record: December 11, 2026
+
+The full regression command below passed **188 test methods in 49.513
+seconds** on Windows. The new method checks that the workflow scroll
+component receives each step with a stable identity.
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests -p "test_[a-oq-z]*.py" -v
+```
+
+In a separate browser check using the bundled messy Sales, Inventory, and
+Expenses fixtures, navigating from the bottom of the check screen to the
+dashboard returned the main content to the top for each dataset type. A
+same-step cleaning-choice change retained the scroll position. This browser
+check supplements the automated suite; the component's JavaScript and
+actual scrolling are not exercised by the Python test.
+
 ## Test execution record: December 7, 2026
 
 The full regression suite and the separate pipeline smoke script were rerun
