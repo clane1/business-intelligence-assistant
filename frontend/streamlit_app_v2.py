@@ -325,7 +325,7 @@ with st.sidebar:
 
     if st.button(
         "01 Upload Data",
-        use_container_width=True
+        width="stretch"
     ):
         st.session_state.current_step = 1
 
@@ -337,7 +337,7 @@ with st.sidebar:
 
         if st.button(
             "02 Check your data",
-            use_container_width=True
+            width="stretch"
         ):
             st.session_state.current_step = 2
 
@@ -352,7 +352,7 @@ with st.sidebar:
 
         if st.button(
             "03 Dashboard",
-            use_container_width=True
+            width="stretch"
         ):
             st.session_state.current_step = 3
 
@@ -367,7 +367,7 @@ with st.sidebar:
 
         if st.button(
             "04 Insights",
-            use_container_width=True
+            width="stretch"
         ):
             st.session_state.current_step = 4
 
@@ -382,7 +382,7 @@ with st.sidebar:
 
     if st.button(
         "🔄 Start New Analysis",
-        use_container_width=True
+        width="stretch"
     ):
 
         st.session_state.current_step = 1
@@ -742,7 +742,7 @@ if st.session_state.current_step == 2:
     st.subheader("Dataset Preview")
     st.dataframe(
         df.head(10),
-        use_container_width=True
+        width="stretch"
     )
 
     st.subheader("Your file at a glance")
@@ -1271,7 +1271,7 @@ if st.session_state.current_step == 3:
     st.subheader("Cleaned Dataset Preview")
     st.dataframe(
         format_cleaned_preview(df),
-        use_container_width=True
+        width="stretch"
     )
 
     col1, col2, col3, col4 = st.columns(4)
@@ -1381,7 +1381,7 @@ if st.session_state.current_step == 3:
     st.dataframe(
         distribution_display,
         hide_index=True,
-        use_container_width=True
+        width="stretch"
     )
 
     # Download cleaned dataset

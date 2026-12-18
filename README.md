@@ -1,5 +1,7 @@
 # Clarity: Business Intelligence Assistant
 
+[![Tests](https://github.com/clane1/business-intelligence-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/clane1/business-intelligence-assistant/actions/workflows/tests.yml)
+
 A guided Streamlit app for checking Sales, Inventory, or Expenses spreadsheets,
 fixing common data issues, and exploring business metrics, charts, and
 plain-language highlights.
@@ -44,7 +46,9 @@ independent usability or business-impact study.
 deployed online, uploaded data is sent to and processed by the hosting server.
 Use example data rather than sensitive or confidential information.
 
-## Quick start (Windows)
+## Quick start
+
+### Windows
 
 Install Python 3.11 or newer, then double-click `run_app.bat` from File
 Explorer, or run it from the repository root:
@@ -66,6 +70,15 @@ py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m streamlit run frontend\streamlit_app_v2.py
+```
+
+### macOS/Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run frontend/streamlit_app_v2.py
 ```
 
 ## Use the application
@@ -190,6 +203,15 @@ Run the automated tests from the repository root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_[a-oq-z]*.py"
 ```
 
+On macOS/Linux or in the active virtual environment on any platform:
+
+```bash
+python -m unittest discover -s tests -p "test_[a-oq-z]*.py"
+```
+
+GitHub Actions runs the same suite on every push and pull request targeting
+`main`.
+
 They cover validation and cleaning, recommendations and category suggestions,
 column mapping, upload diagnosis, the cleaning report, dashboard calculations,
 all Sales, Inventory, and Expenses CSV fixtures, and headless runs of the whole
@@ -201,7 +223,7 @@ separate sample-data smoke check is also available:
 .\.venv\Scripts\python.exe tests\test_pipeline.py
 ```
 
-The latest recorded full run passed 188 test methods on December 11, 2026;
+The latest recorded full run passed 192 tests on December 17, 2026;
 see the [testing record](docs/testing.md) for the environment, browser checks,
 warnings, and limitations. The smoke script prints its output rather than
 asserting it. Formal usability, forecast-accuracy, security, and accessibility
@@ -233,3 +255,7 @@ with the included example CSVs before sharing its URL. See Streamlit's
 
 Sample and test CSV files are in [data/sales](data/sales/),
 [data/inventory](data/inventory/), and [data/expenses](data/expenses/).
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
