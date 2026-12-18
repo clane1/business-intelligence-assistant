@@ -15,6 +15,7 @@ deterministic insights.
 - Review data-quality issues and choose which supported fixes to apply.
 - Explore dataset-specific KPIs, charts, and plain-language observations.
 - Download cleaned data, a cleaning report, and insights.
+- Try one-click sample data for Sales, Inventory, or Expenses before uploading.
 - Explore a 30-day linear-regression baseline for Sales; it is an extrapolation,
   not a validated forecast or guarantee.
 
@@ -69,8 +70,14 @@ python -m streamlit run frontend\streamlit_app_v2.py
 
 ## Use the application
 
-1. Choose **Sales**, **Inventory**, or **Expenses** from **Dataset type**, then
-   upload a CSV for that dataset. Requirements and an example appear below
+1. Choose **Sales**, **Inventory**, or **Expenses** from **Dataset type**. You can
+   use **Try sample Sales data**, **Try sample Inventory data**, or
+   **Try sample Expenses data** for a one-click example. The samples are
+   `data/sales/sales_messy_1000.csv`,
+   `data/inventory/inventory_messy_100.csv`, and
+   `data/expenses/expenses_messy_100.csv`. They contain example data with
+   common data-quality issues. Otherwise, upload a CSV for that dataset.
+   Requirements and an example appear below
    the uploader.
    If standard headers suggest another dataset type, the app warns you.
    To switch, select the correct type and choose the file again; switching

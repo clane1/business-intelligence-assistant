@@ -43,6 +43,16 @@ class ExpensesAppFlowTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         warnings.simplefilter("ignore")
 
+    def test_sample_expenses_button_reaches_data_checks(self) -> None:
+        at = open_expenses_upload()
+
+        at.button(key="try_sample_expenses").click().run()
+
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["current_step"], 2)
+        self.assertEqual(at.session_state["source_name"], "expenses_messy_100.csv")
+        self.assertIsNotNone(at.session_state["raw_df"])
+
     def test_expenses_upload_reaches_dashboard_and_insights(self) -> None:
         at = open_expenses_upload()
         self.assertFalse(at.exception)

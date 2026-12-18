@@ -110,6 +110,7 @@ from frontend.inventory_pages import (
     upload_widget_key,
 )
 from frontend.expenses_pages import render_expenses_workflow
+from frontend.sample_data import SampleDataError, load_sample_data
 from frontend.workflow_navigation import keep_workflow_at_top
 
 REVIEW_WIDGET_KEYS = (
@@ -470,6 +471,33 @@ if st.session_state.current_step == 1:
     # --------------------------------------
 
     dataset_type_selector()
+
+    st.caption(
+        "This sample is example data with common data-quality issues to review."
+    )
+    if st.button("Try sample Sales data", key="try_sample_sales"):
+        clear_uploaded_files()
+        try:
+            df, source_name = load_sample_data("Sales")
+            problem = diagnose_upload(df, ",", True, label="sales")
+        except (SampleDataError, OSError) as error:
+            st.error(str(error))
+        else:
+            if problem:
+                st.error(problem)
+            else:
+                st.session_state.raw_df = df
+                st.session_state.source_df = df
+                st.session_state.source_name = source_name
+                st.session_state.column_mapping = None
+                st.session_state.cleaning_summary = None
+                st.session_state.clean_df = None
+                st.session_state.cleaning_report = None
+                for key in list(st.session_state.keys()):
+                    if key.startswith("map_"):
+                        del st.session_state[key]
+                st.session_state.current_step = 2
+                st.rerun()
 
     # --------------------------------------
     # CSV IMPORT SETTINGS

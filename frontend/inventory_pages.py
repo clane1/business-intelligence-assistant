@@ -37,6 +37,7 @@ from backend.inventory import (
 from backend.recommendations import _preview, suggest_category_corrections
 from backend.upload_diagnosis import dataset_mismatch_message, diagnose_upload
 from backend.validation import count_duplicates, validate_columns, validate_missing
+from frontend.sample_data import SampleDataError, load_sample_data
 
 DATASET_TYPES = ["Sales", "Inventory", "Expenses"]
 NOT_IN_FILE = "(not in my file)"
@@ -134,6 +135,33 @@ def _upload_page() -> None:
         "issues before cleaning the data."
     )
     dataset_type_selector()
+
+    st.caption(
+        "This sample is example data with common data-quality issues to review."
+    )
+    if st.button("Try sample Inventory data", key="try_sample_inventory"):
+        clear_uploaded_files()
+        try:
+            df, source_name = load_sample_data("Inventory")
+            problem = diagnose_upload(df, ",", True, label="inventory")
+        except (SampleDataError, OSError) as error:
+            st.error(str(error))
+        else:
+            if problem:
+                st.error(problem)
+            else:
+                st.session_state.raw_df = df
+                st.session_state.source_df = df
+                st.session_state.source_name = source_name
+                st.session_state.column_mapping = None
+                st.session_state.cleaning_summary = None
+                st.session_state.clean_df = None
+                st.session_state.cleaning_report = None
+                for key in list(st.session_state.keys()):
+                    if key.startswith("map_"):
+                        del st.session_state[key]
+                st.session_state.current_step = 2
+                st.rerun()
 
     headers_included = st.checkbox(
         "The first row contains column names", value=True
