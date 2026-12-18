@@ -221,10 +221,8 @@ with the included example CSVs before sharing its URL. See Streamlit's
 ## Project documentation
 
 - [Architecture and workflow](docs/architecture.md)
-- [10-minute supervisor demo and startup instructions](docs/supervisor-demo.md)
 - [Testing Sales, Inventory, and Expenses](docs/testing.md)
-- [Earlier CMPT 496 project report](<docs/496 Project Report - Final.docx>)
-- [Report draft](docs/capstone_report_draft.md)
+- [Latest CMPT 496 project report](docs/capstone_report_draft.md)
 
 Sample and test CSV files are in [data/sales](data/sales/),
 [data/inventory](data/inventory/), and [data/expenses](data/expenses/).
