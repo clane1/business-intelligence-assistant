@@ -37,7 +37,12 @@ from frontend.charts import (
     format_display_date,
     render_expenses_trend,
 )
-from frontend.inventory_pages import dataset_type_selector, upload_widget_key
+from frontend.inventory_pages import (
+    clear_uploaded_files,
+    dataset_type_selector,
+    upload_widget_key,
+)
+from frontend.sample_data import SampleDataError, load_sample_data
 
 NOT_IN_FILE = "(not in my file)"
 KEEP_DATES = "Keep expenses but exclude from trend"
@@ -72,6 +77,33 @@ def _upload_page() -> None:
         "issues before cleaning."
     )
     dataset_type_selector()
+
+    st.caption(
+        "This sample is example data with common data-quality issues to review."
+    )
+    if st.button("Try sample Expenses data", key="try_sample_expenses"):
+        clear_uploaded_files()
+        try:
+            df, source_name = load_sample_data("Expenses")
+            problem = diagnose_upload(df, ",", True, label="expenses")
+        except (SampleDataError, OSError) as error:
+            st.error(str(error))
+        else:
+            if problem:
+                st.error(problem)
+            else:
+                st.session_state.raw_df = df
+                st.session_state.source_df = df
+                st.session_state.source_name = source_name
+                st.session_state.column_mapping = None
+                st.session_state.cleaning_summary = None
+                st.session_state.clean_df = None
+                st.session_state.cleaning_report = None
+                for key in list(st.session_state.keys()):
+                    if key.startswith("map_"):
+                        del st.session_state[key]
+                st.session_state.current_step = 2
+                st.rerun()
 
     headers_included = st.checkbox(
         "The first row contains column names", value=True

@@ -51,6 +51,29 @@ class InventoryAppFlowTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         warnings.simplefilter("ignore")
 
+    def test_sample_inventory_button_reaches_data_checks(self) -> None:
+        at = open_inventory_upload_page()
+
+        at.button(key="try_sample_inventory").click().run()
+
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["current_step"], 2)
+        self.assertEqual(at.session_state["source_name"], "inventory_messy_100.csv")
+        self.assertIsNotNone(at.session_state["raw_df"])
+
+    def test_switching_type_after_inventory_sample_clears_it(self) -> None:
+        at = open_inventory_upload_page()
+        at.button(key="try_sample_inventory").click().run()
+
+        [b for b in at.sidebar.button if "01 Upload Data" in b.label][0].click().run()
+        at.selectbox(key="dataset_type_choice").set_value("Sales").run()
+
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["current_step"], 1)
+        self.assertIsNone(at.session_state["raw_df"])
+        self.assertIsNone(at.session_state["source_df"])
+        self.assertIsNone(at.session_state["source_name"])
+
     def test_inventory_upload_accepts_csv_and_opens_checks(self) -> None:
         at = open_inventory_upload_page()
         self.assertFalse(at.exception)

@@ -38,6 +38,17 @@ class AppFlowTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         warnings.simplefilter("ignore")
 
+    def test_sample_sales_button_reaches_data_checks(self) -> None:
+        at = AppTest.from_file(APP, default_timeout=60)
+        at.run()
+
+        at.button(key="try_sample_sales").click().run()
+
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["current_step"], 2)
+        self.assertEqual(at.session_state["source_name"], "sales_messy_1000.csv")
+        self.assertIsNotNone(at.session_state["raw_df"])
+
     def test_messy_file_shows_recommendations_then_dashboard_and_report(self) -> None:
         at = open_check_page("sales_messy_1000.csv")
         self.assertFalse(at.exception)
