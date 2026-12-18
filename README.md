@@ -11,6 +11,11 @@ analysis approachable for people working with CSV files. Its workflow combines
 data-quality checks with user-controlled cleaning, dashboards, and
 deterministic insights.
 
+**Live demo:** https://clarity-bi-assistant.streamlit.app/
+
+Visitors can try the one-click sample Sales, Inventory, or Expenses data
+without uploading a file.
+
 ## Highlights
 
 - Upload Sales, Inventory, or Expenses data and match alternative column names.
@@ -42,8 +47,8 @@ independent usability or business-impact study.
 > order. Switching dataset type clears the current upload. This prototype
 > processes data in memory and does not persist uploads to a database.
 
-**Privacy:** This prototype has no user accounts or access controls. If it is
-deployed online, uploaded data is sent to and processed by the hosting server.
+**Privacy:** This prototype has no user accounts or access controls.
+In the live demo, uploaded data is sent to and processed by the hosting server.
 Use example data rather than sensitive or confidential information.
 
 ## Quick start
@@ -229,23 +234,16 @@ warnings, and limitations. The smoke script prints its output rather than
 asserting it. Formal usability, forecast-accuracy, security, and accessibility
 studies have not been completed.
 
-## Optional: prepare a public demo
+## Live demo
 
-The app is not deployed by these instructions. To deploy it later on
-[Streamlit Community Cloud](https://share.streamlit.io/), sign in, connect
-your GitHub account, and create an app using:
+Try the app at https://clarity-bi-assistant.streamlit.app/. It runs on
+[Streamlit Community Cloud](https://share.streamlit.io/) from this repository,
+using branch `main`, main file `frontend/streamlit_app_v2.py`, and Python 3.13.
+No secrets are required. Free apps sleep after inactivity, so the first visit
+may take a moment to wake up.
 
-- Repository: `clane1/business-intelligence-assistant`
-- Branch: `main`
-- Main file path: `frontend/streamlit_app_v2.py`
-- Python: 3.13 (the version used in the documented local test environment)
-
-No secrets are required for the current prototype. Deploy only after the
-desired code has been pushed and the repository contents have been reviewed.
-The service may use newer dependency versions than the local run because
-`requirements.txt` specifies minimum versions. Verify the deployed workflow
-with the included example CSVs before sharing its URL. See Streamlit's
-[deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+Do not upload sensitive data. Uploaded data is sent to and processed by the
+hosting server; use example data instead.
 
 ## Project documentation
 
