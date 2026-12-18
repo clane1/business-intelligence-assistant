@@ -340,7 +340,7 @@ def _check_page() -> None:
 
     st.header("Data summary")
     st.subheader("Dataset Preview")
-    st.dataframe(df.head(10), use_container_width=True)
+    st.dataframe(df.head(10), width="stretch")
     st.subheader("Your file at a glance")
     st.write(f"{len(df)} rows and {len(df.columns)} columns")
 
@@ -646,7 +646,7 @@ def _dashboard_page() -> None:
             )
 
     st.subheader("Cleaned Dataset Preview")
-    st.dataframe(df.head(10), use_container_width=True)
+    st.dataframe(df.head(10), width="stretch")
 
     kpis = inventory_kpis(df)
     columns = st.columns(4)
@@ -675,7 +675,7 @@ def _dashboard_page() -> None:
                 "Stock Items Detected (quantity at or below reorder level)."
             )
             with st.expander("Show low stock items"):
-                st.dataframe(low, hide_index=True, use_container_width=True)
+                st.dataframe(low, hide_index=True, width="stretch")
 
     st.header("Inventory value by category (dollars)")
     by_value = value_by_category(df)
