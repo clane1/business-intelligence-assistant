@@ -222,7 +222,7 @@ with the included example CSVs before sharing its URL. See Streamlit's
 
 - [Architecture and workflow](docs/architecture.md)
 - [Testing Sales, Inventory, and Expenses](docs/testing.md)
-- [Latest CMPT 496 project report](docs/capstone_report_draft.md)
+- [Project report](docs/project-report.md)
 
 Sample and test CSV files are in [data/sales](data/sales/),
 [data/inventory](data/inventory/), and [data/expenses](data/expenses/).
