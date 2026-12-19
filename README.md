@@ -31,11 +31,11 @@ without uploading a file.
 The screenshots show the included example datasets, not results from an
 independent usability or business-impact study.
 
-![A review card showing eight duplicate rows and an optional removal action](docs/images/validation-recommendations.png)
-*Reviewing a cleaning recommendation before applying it.*
+![Sales dashboard with KPI cards and charts from the sample data](docs/images/sales-dashboard.png)
+*Exploring the Sales dashboard after applying the recommended fixes.*
 
-![Sales forecast with recorded daily totals and projected daily values](docs/images/sales-forecast.png)
-*Exploring a Sales forecast based on the uploaded example data.*
+![A review card showing duplicate rows and an optional removal action](docs/images/cleaning-review.png)
+*Reviewing a cleaning recommendation before applying it.*
 
 > **Current scope:** Three dataset types are supported, chosen from the
 > **Dataset type** dropdown on the upload page. **Sales** needs `date`,
